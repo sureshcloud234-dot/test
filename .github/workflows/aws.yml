@@ -5,18 +5,26 @@ on:
 
 jobs:
   check-connection:
+    name: Test EC2 SSH Connection
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check SSH Connection
+      - name: Connect to EC2 via SSH
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
+          timeout: 30s
+          command_timeout: 2m
           script: |
-            echo "Server connected successfully!"
+            set -e
+            echo "✅ EC2 connected successfully!"
+            echo "Hostname:"
             hostname
+            echo "Current user:"
             whoami
+            echo "Server uptime:"
             uptime
+            echo "✅ SSH connection test completed!"
