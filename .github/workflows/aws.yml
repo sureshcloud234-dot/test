@@ -33,10 +33,10 @@ jobs:
             uptime
 
             echo "Creating directory..."
-            mkdir -p ~/myapp
+            mkdir -p ~/vishnu
 
             echo "Checking directory..."
-            ls -ld ~/myapp
+            ls -ld ~/vishnu
 
             echo "✅ Directory created successfully!"
             echo "✅ SSH connection test completed!"
