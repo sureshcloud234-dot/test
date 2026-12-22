@@ -20,11 +20,23 @@ jobs:
           command_timeout: 2m
           script: |
             set -e
+
             echo "✅ EC2 connected successfully!"
+
             echo "Hostname:"
             hostname
+
             echo "Current user:"
             whoami
+
             echo "Server uptime:"
             uptime
+
+            echo "Creating directory..."
+            mkdir -p ~/myapp
+
+            echo "Checking directory..."
+            ls -ld ~/myapp
+
+            echo "✅ Directory created successfully!"
             echo "✅ SSH connection test completed!"
